@@ -1,11 +1,49 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+
+const IMAGE_DIMENSIONS: Record<string, [number, number]> = {
+  "/Sprout/Sprout.png": [1840, 1520],
+  "/Sprout/hf_home30_top.jpg": [400, 868],
+  "/Sprout/hf_yourplan.jpg": [614, 1338],
+  "/Sprout/hf_sipchart.jpg": [622, 1741],
+  "/Sprout/hf_approve.jpg": [497, 1323],
+  "/Sprout/hf_before.jpg": [493, 1042],
+  "/Export comments/Export comments.png": [1882, 1584],
+  "/Export comments/Comments view.png": [2446, 1658],
+  "/Export comments/AI Task conversion.png": [2130, 1638],
+  "/Export comments/Analytics dashboard.png": [1185, 1658],
+  "/Aclis/Aclis.png": [2661, 1314],
+  "/Aclis/Dashboard.png": [3222, 3924],
+  "/Aclis/CLTV.png": [2620, 4096],
+  "/Aclis/Cohort.png": [3250, 3292],
+  "/Aclis/Competitive analysis.png": [3250, 4042],
+  "/Air bnb/Airbnb.png": [1115, 1557],
+  "/Air bnb/Compare.png": [1182, 2282],
+  "/Air bnb/Map.png": [1002, 2096],
+  "/Air bnb/AI recommendation.png": [998, 2096],
+  "/Saathi/Saathi.png": [938, 1482],
+  "/Saathi/Home.png": [910, 1854],
+  "/Saathi/SOS.png": [920, 1875],
+  "/Saathi/Maps.png": [906, 1852],
+  "/Saathi/AI assistant.png": [916, 1876],
+  "/Scrumboard/Scrumboard.png": [2272, 1690],
+  "/Scrumboard/Dashboard.png": [3456, 2088],
+  "/Scrumboard/Scrum notes.png": [3456, 2088],
+  "/Scrumboard/Scrum setup.png": [3456, 2088],
+  "/Wellness app/Wellness app.png": [961, 1498],
+  "/Wellness app/Home.png": [890, 1856],
+  "/Wellness app/Activity.png": [898, 1852],
+  "/Wellness app/Workout.png": [900, 1848],
+  "/Wellness app/Community.png": [906, 1854],
+};
 
 interface MetricItem {
   val: string;
   lbl: string | React.ReactNode;
   isNumerical?: boolean;
+  isTextOnly?: boolean;
 }
 
 interface QuickReadApproachItem {
@@ -19,8 +57,9 @@ interface Project {
   category: string;
   goal?: string;
   problem: string;
+  solutionLabel?: string;
   solution: string;
-  metricsType: "SUCCESS METRICS" | "FEATURE HIGHLIGHTS";
+  metricsType: "SUCCESS METRICS" | "FEATURE HIGHLIGHTS" | "RESEARCH EVIDENCE";
   metrics: MetricItem[];
   caseStudyUrl: string;
   roleTagline: string;
@@ -35,8 +74,10 @@ interface Project {
   challenge: string[];
   approach: QuickReadApproachItem[];
   approachNote?: string;
+  outcomeTitle?: string;
   outcome?: string[];
   takeaway?: string;
+  ctaSub?: string;
   carouselImages: string[];
 }
 
@@ -70,6 +111,77 @@ interface EducationItem {
 }
 
 const projects: Project[] = [
+  {
+    id: "sprout",
+    bigTitle: "Sprout",
+    category: "Agentic AI · Fintech · Mobile App",
+    problem:
+      "Users who are new to investing don't know where to start, and they're afraid of losing money on a wrong investment. Current apps show jargon and data, with little guidance on what to do next or when prices fluctuate.",
+    solutionLabel: "SOLUTION",
+    solution:
+      "An investing app with an AI agent that helps new investors understand the market and make their own decisions. It builds a step-by-step plan, watches their investments, and asks for approval before anything that can't be undone.",
+    metricsType: "FEATURE HIGHLIGHTS",
+    metrics: [
+      { val: "", lbl: "AI agent with human in the loop", isTextOnly: true },
+      { val: "", lbl: "Explains jargon on the spot", isTextOnly: true },
+      { val: "", lbl: "Investment plan with a roadmap", isTextOnly: true },
+    ],
+    caseStudyUrl:
+      "https://www.figma.com/proto/9Z4yUAneq5WCMTLvMzEbK0/Sprout-%C2%B7-Design-System?node-id=564-1269&viewport=-5152%2C-4479%2C0.29&t=NNAqjbMVruIefhsq-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=564%3A1269&page-id=538%3A1663",
+    roleTagline: "Solo Product Designer · Self-initiated concept · Mobile app",
+    bgColorClass: "v2-card-bg-sprout",
+    image: "/Sprout/Sprout.png",
+    title: "Sprout",
+    meta: "AGENTIC AI · FINTECH · SELF-INITIATED CONCEPT · MOBILE APP",
+    role: "Solo Product Designer",
+    headline:
+      "An AI investing agent that explains each decision and never invests without the user's approval",
+    intro:
+      "Sprout is a self-initiated mobile app concept for first-time investors. Its AI agent, Neev, turns the user's goal into a clear 5-step plan, explains things in plain words, and leaves every money decision to the user.",
+    challenge: [
+      "11 of 18 respondents in my survey wanted help knowing where to start investing. Only 1 wanted to be told exactly which stock or fund to buy. Most wanted guidance, not someone deciding for them.",
+      "Jargon was the biggest barrier for beginners (7 of 13), followed by fear of losing money (6 of 13). My audit of Groww and Zerodha found both apps scored 1 out of 5 on first-time guidance, risk profiling and explaining why.",
+    ],
+    approach: [
+      {
+        bold: "A plan built from the user's goal",
+        desc: "The user's goal and timeline become a 5-step plan. The first step comes with a clear reason.",
+      },
+      {
+        bold: "An AI agent that explains (Neev)",
+        desc: "Answers beginner questions in plain words and shows what a bad year could cost before the user invests.",
+      },
+      {
+        bold: "Human in the loop",
+        desc: "Neev prepares investments and explains market falls, but nothing is invested until the user approves.",
+      },
+      {
+        bold: "Routines the user controls",
+        desc: "The user chooses what Neev watches, like salary coming in or a stock falling past a set level, and can pause everything in one tap.",
+      },
+    ],
+    approachNote:
+      "6 of 18 respondents wanted automatic SIPs, but an investment made by mistake is hard to undo. So Neev prepares, and the user decides.",
+    outcomeTitle: "Feature Highlights",
+    outcome: [
+      "A 5-step plan that starts small, at ₹1,000 a month, and explains why.",
+      "An Explain switch that gives a plain meaning for any term or number on the screen.",
+      "Risk shown before investing: what a bad year could cost, next to the user's FD.",
+      "Approval cards: nothing is invested until the user approves.",
+      "Calm support in a market fall: Neev explains what happened and shows the exit plan the user wrote before buying.",
+    ],
+    takeaway:
+      "The hard part of designing an AI agent wasn't the normal flow. It was deciding what happens when the user waits, says no, or wants to stop it. Most of my time went there.",
+    ctaSub:
+      "The full case study follows Meera's first month with Sprout. It shows the versions behind the key decisions, and the guardrails I set for the AI agent.",
+    carouselImages: [
+      "/Sprout/hf_home30_top.jpg",
+      "/Sprout/hf_yourplan.jpg",
+      "/Sprout/hf_sipchart.jpg",
+      "/Sprout/hf_approve.jpg",
+      "/Sprout/hf_before.jpg",
+    ],
+  },
   {
     id: "export-comments",
     bigTitle: "Export Comments",
@@ -450,9 +562,15 @@ const experiences: ExperienceItem[] = [
     ],
     educationHighlight: {
       logo: (
-        <img
+        <Image
           src="/images/Sunderland.png"
           alt="University of Sunderland Logo"
+          width={96}
+          height={96}
+          quality={90}
+          sizes="48px"
+          loading="eager"
+          decoding="async"
           style={{
             width: "100%",
             height: "100%",
@@ -477,9 +595,15 @@ const experiences: ExperienceItem[] = [
     role: "User Experience Designer",
     location: "Chandigarh",
     logo: (
-      <img
+      <Image
         src="/images/Intelligaia.png"
         alt="Intelligaia Logo"
+        width={96}
+        height={96}
+        quality={90}
+        sizes="56px"
+        loading="eager"
+        decoding="async"
         style={{
           width: "100%",
           height: "100%",
@@ -523,9 +647,15 @@ const experiences: ExperienceItem[] = [
     role: "Commission-Based Agent",
     location: "India",
     logo: (
-      <img
+      <Image
         src="/images/fortune-agro-net.png"
         alt="Fortune Agro Net Logo"
+        width={96}
+        height={96}
+        quality={90}
+        sizes="56px"
+        loading="eager"
+        decoding="async"
         style={{
           width: "100%",
           height: "100%",
@@ -546,9 +676,15 @@ const experiences: ExperienceItem[] = [
     role: "VFX Artist",
     location: "Mumbai",
     logo: (
-      <img
+      <Image
         src="/images/DNEG.png"
         alt="DNEG Logo"
+        width={96}
+        height={96}
+        quality={90}
+        sizes="56px"
+        loading="eager"
+        decoding="async"
         style={{
           width: "100%",
           height: "100%",
@@ -570,9 +706,15 @@ const educationList: EducationItem[] = [
     period: "2026–2028 · In progress",
     badge: "In Progress",
     logo: (
-      <img
+      <Image
         src="/images/Sunderland.png"
         alt="University of Sunderland Logo"
+        width={96}
+        height={96}
+        quality={90}
+        sizes="56px"
+        loading="eager"
+        decoding="async"
         style={{
           width: "100%",
           height: "100%",
@@ -836,25 +978,83 @@ export default function PortfolioPage() {
   const savedModalScrollRef = React.useRef<number>(0);
   const scrollPosRef = React.useRef<number>(0);
   const videoRef = React.useRef<HTMLVideoElement>(null);
+  const hasStartedPlaybackRef = React.useRef<boolean>(false);
+  const hasSettledRef = React.useRef<boolean>(false);
+  const [isHeroSettledImageVisible, setIsHeroSettledImageVisible] = useState(false);
+  const [isHeroVideoMounted, setIsHeroVideoMounted] = useState(true);
 
-  // Smooth video completion and subtle blur transition (zero jerk, silky ease into pause, plays once)
+  // Play hero video once, keep deceleration baked in MP4 synced with 3.088s blur/zoom, then hand off & unmount video
   useEffect(() => {
+    const DECEL_WINDOW_SECONDS = 3.088333; // Exact hero-background-settled.mp4 deceleration window (10.688333s - 7.600s)
     const video = videoRef.current;
-    if (!video) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      hasStartedPlaybackRef.current = true;
+      hasSettledRef.current = true;
+      if (video) {
+        video.pause();
+        video.autoplay = false;
+        video.removeAttribute("autoplay");
+        video.classList.add("is-settled", "is-settled-instant");
+      }
+      const reducedImg = new window.Image();
+      reducedImg.src = "/images/hero-settled.jpg";
+      const finalizeReduced = () => {
+        setIsHeroSettledImageVisible(true);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            setIsHeroVideoMounted(false);
+          });
+        });
+      };
+      if (typeof reducedImg.decode === "function") {
+        reducedImg.decode().then(finalizeReduced).catch(finalizeReduced);
+      } else {
+        finalizeReduced();
+      }
+      return;
+    }
+
+    if (!video || hasSettledRef.current) return;
 
     // Enforce iPad / iOS Safari inline autoplay prerequisites
     video.defaultMuted = true;
     video.muted = true;
     video.playsInline = true;
     video.loop = false;
+    video.removeAttribute("loop");
     video.setAttribute("playsinline", "true");
     video.setAttribute("webkit-playsinline", "true");
     video.setAttribute("muted", "");
 
     let blurTriggered = false;
-    let animId: number;
-    let lastAppliedRate = 1.0;
+    let blurTriggeredAt = 0;
+    let animId: number | null = null;
+    let settleWatchTimer: number | null = null;
+    let handoffTimer: number | null = null;
+    let handoffRaf1: number | null = null;
+    let handoffRaf2: number | null = null;
     let interactionListenerAttached = false;
+    let settledImageFailed = false;
+    let isDisposed = false;
+    let preDecodedStarted = false;
+    let triggerTransitionWatch: ((ev: TransitionEvent) => void) | null = null;
+
+    const preloadSettledImage = () => {
+      if (preDecodedStarted) return;
+      preDecodedStarted = true;
+      const img = new window.Image();
+      img.src = "/images/hero-settled.jpg";
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => {
+          settledImageFailed = true;
+        });
+      } else {
+        img.onerror = () => {
+          settledImageFailed = true;
+        };
+      }
+    };
 
     const cleanupInteractionListeners = () => {
       if (interactionListenerAttached) {
@@ -865,23 +1065,66 @@ export default function PortfolioPage() {
       }
     };
 
+    const clearPendingTimersAndRaf = () => {
+      if (animId !== null) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+      if (settleWatchTimer !== null) {
+        window.clearTimeout(settleWatchTimer);
+        settleWatchTimer = null;
+      }
+      if (handoffTimer !== null) {
+        window.clearTimeout(handoffTimer);
+        handoffTimer = null;
+      }
+      if (handoffRaf1 !== null) {
+        cancelAnimationFrame(handoffRaf1);
+        handoffRaf1 = null;
+      }
+      if (handoffRaf2 !== null) {
+        cancelAnimationFrame(handoffRaf2);
+        handoffRaf2 = null;
+      }
+      if (triggerTransitionWatch && video) {
+        video.removeEventListener("transitionend", triggerTransitionWatch);
+        triggerTransitionWatch = null;
+      }
+    };
+
     const onFirstInteraction = () => {
       cleanupInteractionListeners();
-      if (video && video.paused) {
+      if (
+        !hasStartedPlaybackRef.current &&
+        !hasSettledRef.current &&
+        !document.hidden &&
+        video &&
+        video.paused
+      ) {
         video.play().catch(() => {});
       }
     };
 
     const tryPlay = () => {
-      if (!video || !video.paused) return;
+      if (
+        hasStartedPlaybackRef.current ||
+        hasSettledRef.current ||
+        document.hidden ||
+        !video ||
+        !video.paused
+      ) {
+        return;
+      }
       video.muted = true;
       video.defaultMuted = true;
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // Fallback for iPad low-power mode or strict autoplay restrictions:
-          // Resume on user's first touch/scroll gesture (guaranteed single registration)
-          if (!interactionListenerAttached) {
+          if (
+            !interactionListenerAttached &&
+            !hasStartedPlaybackRef.current &&
+            !hasSettledRef.current
+          ) {
             interactionListenerAttached = true;
             window.addEventListener("touchstart", onFirstInteraction, { passive: true });
             window.addEventListener("scroll", onFirstInteraction, { passive: true });
@@ -891,209 +1134,515 @@ export default function PortfolioPage() {
       }
     };
 
-    // Attempt immediate inline playback on mount (initiates buffering in WebKit on iOS/iPadOS)
-    tryPlay();
+    const commitStaticHandoff = (immediate = false) => {
+      if (isDisposed) return;
+      if (settledImageFailed) {
+        // Fallback if final-frame asset somehow failed to load: keep settled video paused safely
+        return;
+      }
+      setIsHeroSettledImageVisible(true);
+      if (immediate) {
+        // Never wait on rAF when tab/window is hidden (browsers suspend rAF in background tabs)
+        setIsHeroVideoMounted(false);
+        return;
+      }
+      // Paint static final-frame <img> first, then completely unmount <video>
+      handoffRaf1 = requestAnimationFrame(() => {
+        handoffRaf2 = requestAnimationFrame(() => {
+          if (!isDisposed) {
+            setIsHeroVideoMounted(false);
+          }
+        });
+      });
+    };
 
-    // Also retry on loadedmetadata in case WebKit media pipeline needed metadata resolution
-    const onLoadedMetadata = () => {
-      if (video && video.paused) {
-        tryPlay();
+    const finishSettle = (instant: boolean) => {
+      if (hasSettledRef.current) {
+        if (instant) {
+          clearPendingTimersAndRaf();
+          video.classList.add("is-settled", "is-settled-instant");
+          video.style.opacity = "0";
+          commitStaticHandoff(true);
+        }
+        return;
+      }
+
+      hasSettledRef.current = true;
+      hasStartedPlaybackRef.current = true;
+      clearPendingTimersAndRaf();
+      cleanupInteractionListeners();
+
+      video.removeEventListener("loadedmetadata", onLoadedMetadata);
+      video.removeEventListener("playing", onPlaying);
+      video.removeEventListener("play", onPlay);
+      video.removeEventListener("timeupdate", onTimeUpdate);
+      video.removeEventListener("ended", onEnded);
+
+      video.pause();
+      video.autoplay = false;
+      video.loop = false;
+      video.removeAttribute("autoplay");
+      video.removeAttribute("loop");
+      video.removeAttribute("poster");
+      video.dataset.settled = "true";
+
+      if (instant) {
+        video.classList.add("is-settled", "is-settled-instant");
+        video.style.opacity = "0";
+        video.removeAttribute("src");
+        preloadSettledImage();
+        commitStaticHandoff(true);
+        return;
+      }
+
+      if (!blurTriggered) {
+        blurTriggered = true;
+        blurTriggeredAt = performance.now();
+        video.classList.add("is-settled");
+      }
+
+      const elapsedBlur = performance.now() - blurTriggeredAt;
+      const remainingMs = Math.max(0, DECEL_WINDOW_SECONDS * 1000 - elapsedBlur);
+
+      preloadSettledImage();
+
+      if (remainingMs <= 34) {
+        commitStaticHandoff();
+        return;
+      }
+
+      let handedOff = false;
+      const triggerHandoffOnce = () => {
+        if (handedOff || isDisposed) return;
+        handedOff = true;
+        if (triggerTransitionWatch) {
+          video.removeEventListener("transitionend", triggerTransitionWatch);
+          triggerTransitionWatch = null;
+        }
+        if (handoffTimer !== null) {
+          window.clearTimeout(handoffTimer);
+          handoffTimer = null;
+        }
+        commitStaticHandoff();
+      };
+
+      triggerTransitionWatch = (ev: TransitionEvent) => {
+        if (ev.target === video && ev.propertyName === "filter") {
+          triggerHandoffOnce();
+        }
+      };
+      video.addEventListener("transitionend", triggerTransitionWatch);
+      handoffTimer = window.setTimeout(triggerHandoffOnce, remainingMs + 120);
+    };
+
+    const scheduleTriggerWatcher = () => {
+      if (hasSettledRef.current || blurTriggered || !video) return;
+      const duration = video.duration;
+      if (!duration || isNaN(duration) || duration <= 0) return;
+      const triggerTime = Math.max(0, duration - DECEL_WINDOW_SECONDS);
+      const msUntilWindow = (triggerTime - video.currentTime) * 1000;
+      if (msUntilWindow <= 120) {
+        if (animId === null && !video.paused && !video.ended) {
+          animId = requestAnimationFrame(tickSettleRaf);
+        }
+      } else if (settleWatchTimer === null) {
+        settleWatchTimer = window.setTimeout(() => {
+          settleWatchTimer = null;
+          if (!hasSettledRef.current && !video.paused && !video.ended && animId === null) {
+            animId = requestAnimationFrame(tickSettleRaf);
+          }
+        }, Math.max(16, msUntilWindow - 80));
       }
     };
-    video.addEventListener("loadedmetadata", onLoadedMetadata, { once: true });
 
-    const checkSettle = () => {
-      if (!video) return;
+    const tickSettleRaf = () => {
+      animId = null;
+      if (hasSettledRef.current || !video) return;
 
       const duration = video.duration;
       const currentTime = video.currentTime;
 
       if (duration && !isNaN(duration) && duration > 0) {
-        const settleWindow = 2.4;
-        const triggerTime = Math.max(0, duration - settleWindow);
+        const triggerTime = Math.max(0, duration - DECEL_WINDOW_SECONDS);
 
-        if (currentTime >= triggerTime) {
-          if (!blurTriggered) {
-            blurTriggered = true;
-            video.classList.add("is-settled");
-          }
+        if (currentTime >= triggerTime && !blurTriggered) {
+          blurTriggered = true;
+          blurTriggeredAt = performance.now();
+          video.classList.add("is-settled");
+        }
 
-          const progress = Math.min(1, Math.max(0, (currentTime - triggerTime) / settleWindow));
-          // Gentle quadratic deceleration curve: 1.0 -> 0.45
-          const ease = progress * progress;
-          const targetRate = Math.max(0.45, 1.0 - ease * 0.55);
-
-          // Throttle updates to avoid media decoder clock reset thrashing
-          if (Math.abs(lastAppliedRate - targetRate) >= 0.02) {
-            video.playbackRate = targetRate;
-            lastAppliedRate = targetRate;
-          }
-
-          // Gentle pause at resting frame while blur completes its final soft ease
-          if (currentTime >= duration - 0.08 || progress >= 1) {
-            video.pause();
-            video.classList.add("is-settled");
-            return;
-          }
+        if (video.ended || currentTime >= duration - 0.04) {
+          finishSettle(false);
+          return;
         }
       }
 
       if (!video.paused && !video.ended) {
-        animId = requestAnimationFrame(checkSettle);
+        animId = requestAnimationFrame(tickSettleRaf);
       }
     };
 
-    animId = requestAnimationFrame(checkSettle);
+    const markPlaybackActive = () => {
+      if (hasSettledRef.current) return;
+      hasStartedPlaybackRef.current = true;
+      cleanupInteractionListeners();
+      // Remove poster after first real frame renders so Safari can never flash Frame 1 poster
+      video.removeAttribute("poster");
+      preloadSettledImage();
+      scheduleTriggerWatcher();
+    };
 
-    const onPlay = () => {
-      animId = requestAnimationFrame(checkSettle);
+    const onPlaying = () => {
+      markPlaybackActive();
+    };
+
+    const onLoadedMetadata = () => {
+      if (!hasStartedPlaybackRef.current && !hasSettledRef.current && video.paused) {
+        tryPlay();
+      } else if (!video.paused || video.currentTime > 0) {
+        markPlaybackActive();
+      }
     };
 
     const onTimeUpdate = () => {
-      checkSettle();
+      if (hasSettledRef.current || !video) return;
+      if (!hasStartedPlaybackRef.current && (!video.paused || video.currentTime > 0)) {
+        markPlaybackActive();
+      }
+      const duration = video.duration;
+      if (!duration || isNaN(duration) || duration <= 0) return;
+      const triggerTime = Math.max(0, duration - DECEL_WINDOW_SECONDS);
+      if (video.currentTime >= triggerTime - 0.15 && animId === null) {
+        tickSettleRaf();
+      }
+    };
+
+    const onPlay = () => {
+      if (hasSettledRef.current) {
+        video.pause();
+        return;
+      }
+      markPlaybackActive();
     };
 
     const onEnded = () => {
-      video.pause();
-      video.classList.add("is-settled");
+      finishSettle(false);
     };
 
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        // After playback starts, switching tabs/windows settles cleanly into static final frame
+        // so Safari never flashes Frame 1 upon layer re-hosting when returning
+        if (hasStartedPlaybackRef.current || !video.paused || video.currentTime > 0) {
+          finishSettle(true);
+        }
+      } else {
+        // Never restart if playback already started or settled; only allow initial start if page opened hidden
+        if (!hasStartedPlaybackRef.current && !hasSettledRef.current && video.paused) {
+          tryPlay();
+        }
+      }
+    };
+
+    video.addEventListener("loadedmetadata", onLoadedMetadata, { once: true });
+    video.addEventListener("playing", onPlaying, { once: true });
     video.addEventListener("play", onPlay);
     video.addEventListener("timeupdate", onTimeUpdate);
     video.addEventListener("ended", onEnded);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    tryPlay();
+    if (!video.paused || video.currentTime > 0) {
+      markPlaybackActive();
+    }
 
     return () => {
-      cancelAnimationFrame(animId);
+      isDisposed = true;
+      clearPendingTimersAndRaf();
       cleanupInteractionListeners();
       video.removeEventListener("loadedmetadata", onLoadedMetadata);
+      video.removeEventListener("playing", onPlaying);
       video.removeEventListener("play", onPlay);
       video.removeEventListener("timeupdate", onTimeUpdate);
       video.removeEventListener("ended", onEnded);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 
   // Fold 1 -> Fold 2 camera pan/zoom into desk diary and smooth blur
   useEffect(() => {
-    let ticking = false;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    // Direct element refs to avoid re-calculating entire DOM styles on documentElement
+    let ticking = false;
+    let lastProgress = -1;
+
     const cameraCanvas = document.querySelector<HTMLElement>(".v2-camera-canvas");
     const blurLayer = document.querySelector<HTMLElement>(".v2-camera-blur-layer");
     const cameraOverlay = document.querySelector<HTMLElement>(".v2-camera-overlay");
     const heroContent = document.querySelector<HTMLElement>(".v2-hero-content");
 
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const scrollY = window.scrollY;
+    type ScrollTimelineCtor = new (opts: {
+      source: Element | null;
+      axis?: "block" | "inline" | "x" | "y";
+    }) => AnimationTimeline;
+    const ScrollTimelineAPI =
+      typeof window !== "undefined"
+        ? (window as unknown as { ScrollTimeline?: ScrollTimelineCtor }).ScrollTimeline
+        : undefined;
 
-          // Normalize scroll progress over first 700px with smooth cubic easing (no linear jerk)
-          const rawProgress = Math.min(1, Math.max(0, scrollY / 700));
-          // Smoothstep function: 3*t^2 - 2*t^3 gives an S-curve with zero first derivative at t=0 and t=1
-          const smoothProgress = rawProgress * rawProgress * (3 - 2 * rawProgress);
+    let heroAnims: Animation[] = [];
+    const clearHeroAnims = () => {
+      heroAnims.forEach((a) => a.cancel());
+      heroAnims = [];
+    };
 
-          // Camera scale: smoothly zooms 1.0 -> 3.0x into desk diary
-          const scale = 1.0 + smoothProgress * 2.0;
-          // Overlay darkening: 0.35 -> 0.72
-          const overlay = 0.35 + smoothProgress * 0.37;
-          // Blur layer opacity: 0.0 -> 1.0
-          const blurOpacity = smoothProgress;
-          // Hero text smoothly floats & fades out
-          const heroTextOpacity = Math.max(0, 1 - rawProgress * 1.6);
-          const heroTextY = -rawProgress * 45;
+    const setupHeroTimeline = () => {
+      if (prefersReducedMotion || !ScrollTimelineAPI) return false;
+      clearHeroAnims();
 
-          // Directly apply transforms and opacities (GPU compositor friendly, 60/120fps smooth)
-          if (cameraCanvas) {
-            cameraCanvas.style.transform = `scale(${scale.toFixed(4)}) translate3d(0, 0, 0)`;
-          }
-          if (blurLayer) {
-            blurLayer.style.opacity = blurOpacity.toFixed(3);
-          }
-          if (cameraOverlay) {
-            cameraOverlay.style.opacity = overlay.toFixed(3);
-          }
-          if (heroContent) {
-            heroContent.style.opacity = heroTextOpacity.toFixed(3);
-            heroContent.style.transform = `translate3d(0, ${heroTextY.toFixed(1)}px, 0)`;
-          }
+      const maxScroll = Math.max(
+        701,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const tl = new ScrollTimelineAPI({
+        source: document.documentElement,
+        axis: "block",
+      });
+      const opts = {
+        timeline: tl,
+        fill: "both",
+      } as unknown as KeyframeAnimationOptions;
 
-          ticking = false;
+      const steps = 10;
+      const canvasFrames: Keyframe[] = [];
+      const blurFrames: Keyframe[] = [];
+      const overlayFrames: Keyframe[] = [];
+      const textFrames: Keyframe[] = [];
+
+      for (let i = 0; i <= steps; i++) {
+        const rawProgress = i / steps;
+        const offset = (rawProgress * 700) / maxScroll;
+        const smoothProgress =
+          rawProgress * rawProgress * (3 - 2 * rawProgress);
+        const scale = 1.0 + smoothProgress * 2.0;
+        const overlay = 0.35 + smoothProgress * 0.37;
+        const heroTextOpacity = Math.max(0, 1 - rawProgress * 1.6);
+        const heroTextY = -rawProgress * 45;
+
+        canvasFrames.push({
+          offset,
+          transform: `scale(${scale.toFixed(4)}) translate3d(0, 0, 0)`,
         });
-        ticking = true;
+        blurFrames.push({ offset, opacity: smoothProgress });
+        overlayFrames.push({ offset, opacity: overlay });
+        textFrames.push({
+          offset,
+          opacity: heroTextOpacity,
+          transform: `translate3d(0, ${heroTextY.toFixed(1)}px, 0)`,
+        });
+      }
+
+      canvasFrames.push({
+        offset: 1,
+        transform: "scale(3.0000) translate3d(0, 0, 0)",
+      });
+      blurFrames.push({ offset: 1, opacity: 1 });
+      overlayFrames.push({ offset: 1, opacity: 0.72 });
+      textFrames.push({
+        offset: 1,
+        opacity: 0,
+        transform: "translate3d(0, -45.0px, 0)",
+      });
+
+      if (cameraCanvas) {
+        cameraCanvas.style.transform = "";
+        heroAnims.push(cameraCanvas.animate(canvasFrames, opts));
+      }
+      if (blurLayer) {
+        blurLayer.style.opacity = "";
+        heroAnims.push(blurLayer.animate(blurFrames, opts));
+      }
+      if (cameraOverlay) {
+        cameraOverlay.style.opacity = "";
+        heroAnims.push(cameraOverlay.animate(overlayFrames, opts));
+      }
+      if (heroContent) {
+        heroContent.style.opacity = "";
+        heroContent.style.transform = "";
+        heroAnims.push(heroContent.animate(textFrames, opts));
+      }
+      return true;
+    };
+
+    const applyHeroScroll = () => {
+      ticking = false;
+      const scrollY = window.scrollY;
+
+      if (prefersReducedMotion) return;
+
+      const rawProgress = Math.min(1, Math.max(0, scrollY / 700));
+      if (rawProgress === lastProgress) return;
+      lastProgress = rawProgress;
+
+      const smoothProgress = rawProgress * rawProgress * (3 - 2 * rawProgress);
+      const scale = 1.0 + smoothProgress * 2.0;
+      const overlay = 0.35 + smoothProgress * 0.37;
+      const blurOpacity = smoothProgress;
+      const heroTextOpacity = Math.max(0, 1 - rawProgress * 1.6);
+      const heroTextY = -rawProgress * 45;
+
+      if (cameraCanvas) {
+        cameraCanvas.style.transform = `scale(${scale.toFixed(4)}) translate3d(0, 0, 0)`;
+      }
+      if (blurLayer) {
+        blurLayer.style.opacity = blurOpacity.toFixed(3);
+      }
+      if (cameraOverlay) {
+        cameraOverlay.style.opacity = overlay.toFixed(3);
+      }
+      if (heroContent) {
+        heroContent.style.opacity = heroTextOpacity.toFixed(3);
+        heroContent.style.transform = `translate3d(0, ${heroTextY.toFixed(1)}px, 0)`;
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(applyHeroScroll);
+      }
+    };
+
+    let docRo: ResizeObserver | null = null;
+    const usingTimeline = setupHeroTimeline();
+    if (usingTimeline) {
+      let lastScrollH = document.documentElement.scrollHeight;
+      if (typeof ResizeObserver !== "undefined") {
+        docRo = new ResizeObserver(() => {
+          const nextH = document.documentElement.scrollHeight;
+          if (Math.abs(nextH - lastScrollH) >= 4) {
+            lastScrollH = nextH;
+            setupHeroTimeline();
+          }
+        });
+        docRo.observe(document.documentElement);
+      }
+    } else {
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      applyHeroScroll();
+    }
 
     return () => {
+      clearHeroAnims();
+      docRo?.disconnect();
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
-  // Scroll-driven progressive stacking, depth fade & parallax for Fold 2 Projects
+  // Pre-warm project card mockups smoothly after initial Hero paint to avoid mid-scroll decode spikes
+  useEffect(() => {
+    let cancelled = false;
+    const warmTimer = window.setTimeout(() => {
+      if (cancelled) return;
+      const imgs = document.querySelectorAll<HTMLImageElement>(".v2-mockup-wrapper img");
+      imgs.forEach((img) => {
+        if (img.loading === "lazy") {
+          img.loading = "eager";
+        }
+        if (img.complete && typeof img.decode === "function") {
+          img.decode().catch(() => {});
+        } else {
+          img.addEventListener(
+            "load",
+            () => {
+              if (!cancelled && typeof img.decode === "function") {
+                img.decode().catch(() => {});
+              }
+            },
+            { once: true }
+          );
+        }
+      });
+    }, 350);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(warmTimer);
+    };
+  }, []);
+
+  // Native sticky grid-lane geometry + smooth scroll-synced depth attenuation for Fold 2 Projects
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const cards = document.querySelectorAll<HTMLElement>(".v2-project-card");
-    if (!cards.length) return;
+    const track = document.getElementById("projects-track");
+    if (!track) return;
 
-    if (prefersReducedMotion) {
-      cards.forEach((card) => {
-        card.style.top = "";
-        card.style.transform = "";
-        card.style.filter = "";
-        card.style.opacity = "";
-        card.style.borderColor = "";
-        card.style.pointerEvents = "auto";
-        const titleEl = card.querySelector<HTMLElement>(".v2-project-bigtitle");
-        const leftEl = card.querySelector<HTMLElement>(".v2-card-left");
-        const mockup = card.querySelector<HTMLElement>(".v2-mockup-wrapper");
-        if (titleEl) titleEl.style.opacity = "";
-        if (leftEl) {
-          const subContent = leftEl.querySelectorAll<HTMLElement>(
-            ".v2-project-category-label, .v2-card-section-group, .v2-card-bottom-group"
-          );
-          subContent.forEach((el) => {
-            el.style.opacity = "";
-          });
-        }
-        if (mockup) {
-          mockup.style.transform = "";
-          mockup.style.opacity = "";
-        }
-      });
-      return;
-    }
+    const stack = track.querySelector<HTMLElement>(".v2-card-stack");
+    const laneEls = Array.from(track.querySelectorAll<HTMLElement>(".v2-card-lane"));
+    const stickyEls = Array.from(track.querySelectorAll<HTMLElement>(".v2-card-sticky"));
+    const cardEls = Array.from(
+      track.querySelectorAll<HTMLElement>(".v2-project-card")
+    );
+    const N = cardEls.length;
+    if (N === 0 || laneEls.length !== N || stickyEls.length !== N) return;
 
-    let ticking = false;
+    const cachedCards = cardEls.map((el) => ({
+      el,
+      scrimEl: el.querySelector<HTMLElement>(".v2-card-depth-scrim"),
+      lastPointer: "",
+      lastTransform: "",
+      lastScrim: "",
+      lastOpacity: "",
+    }));
 
-    const updateStacking = () => {
-      const track = document.getElementById("projects-track");
-      if (!track) return;
+    // Geometry state computed ONLY on mount / resize / card ResizeObserver
+    let vh = window.innerHeight || 800;
+    let isMobile = false;
+    let isTablet = false;
+    let trackDocTop = 0;
+    const targetTops = new Array<number>(N).fill(60);
+    const cardHeights = new Array<number>(N).fill(540);
+    const naturalHeights = new Array<number>(N).fill(540);
+    const laneTops = new Array<number>(N).fill(0);
+    const stepTravels = new Array<number>(N).fill(720);
+    const p = new Array<number>(N).fill(0);
 
-      const cards = Array.from(
-        document.querySelectorAll<HTMLElement>(".v2-project-card")
-      );
-      const N = cards.length;
-      if (N === 0) return;
-
-      const isMobile = window.innerWidth <= 767;
+    const measureLayout = () => {
+      vh = window.innerHeight || 800;
+      const vw = window.innerWidth;
+      isMobile = vw <= 767;
       const isTouchDevice =
         typeof navigator !== "undefined" &&
         (navigator.maxTouchPoints > 0 ||
-          Number(((navigator as unknown) as { msMaxTouchPoints?: number }).msMaxTouchPoints || 0) > 0);
-      const isTablet =
-        !isMobile &&
-        (window.innerWidth <= 1024 ||
-          (isTouchDevice && window.innerWidth <= 1366));
+          Number(
+            (navigator as unknown as { msMaxTouchPoints?: number })
+              .msMaxTouchPoints || 0
+          ) > 0);
+      isTablet = !isMobile && (vw <= 1024 || (isTouchDevice && vw <= 1366));
 
-      const vh = window.innerHeight || 800;
-      const lastCard = cards[N - 1];
-      const lastCardHeight = lastCard ? lastCard.offsetHeight : 540;
+      for (let i = 0; i < N; i++) {
+        cardEls[i].style.minHeight = "";
+      }
 
-      // 1. Viewport-Adaptive Desktop Stacking Offsets
+      for (let i = 0; i < N; i++) {
+        naturalHeights[i] = cardEls[i].offsetHeight || (isMobile ? 580 : 540);
+        cardHeights[i] = naturalHeights[i];
+      }
+
+      // Unify all card heights on desktop/tablet so no covered card ever peeks below a shorter card in front
+      if (!isMobile) {
+        const uniformH = Math.max(...naturalHeights);
+        for (let i = 0; i < N; i++) {
+          cardEls[i].style.minHeight = `${uniformH}px`;
+          cardHeights[i] = uniformH;
+        }
+      }
+
+      const lastCardHeight = cardHeights[N - 1];
+
       let baseTop = 60;
       let stepOffset = 50;
 
@@ -1101,257 +1650,216 @@ export default function PortfolioPage() {
         baseTop = 48;
         stepOffset = 0;
       } else if (isTablet) {
-        // Tablet: proportioned so card sits comfortably with ample breathing room
-        const cardH = lastCard ? lastCard.offsetHeight : 500;
-        baseTop = Math.max(54, Math.min(100, Math.round((vh - cardH) * 0.22)));
+        baseTop = Math.max(
+          54,
+          Math.min(100, Math.round((vh - lastCardHeight) * 0.22))
+        );
         stepOffset = 0;
       } else {
-        // Desktop: ensure Card 5 bottom has at least 32px clearance from vh
-        // Max allowed targetTop for Card 5:
         const maxTopLast = Math.max(160, vh - lastCardHeight - 32);
         if (maxTopLast < 310) {
-          // Shorter desktop screen: adapt stepOffset and baseTop dynamically so CTAs never cut off
-          stepOffset = Math.max(34, Math.min(48, Math.floor((maxTopLast - 44) / (N - 1))));
-          baseTop = Math.max(38, Math.min(56, maxTopLast - (N - 1) * stepOffset));
-        } else {
-          baseTop = 60;
-          stepOffset = 50;
+          stepOffset = Math.max(
+            34,
+            Math.min(48, Math.floor((maxTopLast - 44) / (N - 1)))
+          );
+          baseTop = Math.max(
+            38,
+            Math.min(56, maxTopLast - (N - 1) * stepOffset)
+          );
         }
       }
 
-      const stack = track.querySelector<HTMLElement>(".v2-card-stack");
       if (stack) {
         stack.style.setProperty("--stack-base-top", `${baseTop}px`);
         stack.style.setProperty("--stack-step-offset", `${stepOffset}px`);
       }
 
-      // 2. Target Tops for Each Card
-      const targetTops = cards.map((card, k) => {
-        const cardH = card.offsetHeight || (isMobile ? 580 : 540);
-        if (isMobile) {
-          if (cardH > vh - 64) {
-            // Bottom-aware mobile positioning: ensures CTAs and card bottom are fully on-screen
-            return Math.max(-120, vh - cardH - 18);
-          }
-          return 48;
-        } else if (isTablet) {
-          return baseTop;
-        } else {
-          return baseTop + k * stepOffset;
-        }
-      });
-
-      // 3. Dynamic Stack Height & Scroll-Track Dimensions
-      // Calculate the bottom-most pixel of the card stack:
       let maxCardBottom = 0;
-      cards.forEach((card, k) => {
-        const h = card.offsetHeight || (isMobile ? 580 : 540);
-        const b = targetTops[k] + h;
+      for (let k = 0; k < N; k++) {
+        const cardH = cardHeights[k];
+        if (isMobile) {
+          targetTops[k] = cardH > vh - 64 ? Math.max(-120, vh - cardH - 18) : 48;
+        } else if (isTablet) {
+          targetTops[k] = baseTop;
+        } else {
+          targetTops[k] = baseTop + k * stepOffset;
+        }
+        const b = targetTops[k] + cardH;
         if (b > maxCardBottom) maxCardBottom = b;
-      });
+        stickyEls[k].style.top = `${targetTops[k]}px`;
+      }
 
+      // Position each card natively below the previous card so native compositor scroll brings it smoothly into sticky top[k]
+      laneTops[0] = 0;
+      stepTravels[0] = 0;
+      for (let k = 1; k < N; k++) {
+        const travel = isMobile || isTablet
+          ? Math.max(cardHeights[k - 1] + 56, Math.round(vh * 0.85))
+          : Math.max(cardHeights[k - 1] + 90, Math.round(vh * 0.78));
+        stepTravels[k] = travel;
+        laneTops[k] = laneTops[k - 1] + travel;
+      }
+
+      const restDist = isMobile ? 64 : isTablet ? 88 : 110;
+      for (let k = 0; k < N; k++) {
+        const padBottom = restDist + Math.max(0, maxCardBottom - (targetTops[k] + cardHeights[k]));
+        laneEls[k].style.paddingTop = `${laneTops[k]}px`;
+        laneEls[k].style.paddingBottom = `${padBottom}px`;
+      }
+
+      // Ensure outer track/stage never retain stale inline heights
+      track.style.height = "";
       const stage = track.querySelector<HTMLElement>(".v2-card-stage");
-      const requiredStageHeight = Math.max(isMobile ? 520 : 580, maxCardBottom + (isMobile ? 16 : 24));
-      if (stage && stage.style.height !== `${requiredStageHeight}px`) {
-        stage.style.height = `${requiredStageHeight}px`;
+      if (stage) stage.style.height = "";
+
+      trackDocTop = track.getBoundingClientRect().top + window.scrollY;
+    };
+
+    const evalDepthStyle = (stackDepth: number) => {
+      let brightness = 1.0;
+      let scale = 1.0;
+
+      if (stackDepth <= 0) {
+        brightness = 1.0;
+        scale = 1.0;
+      } else if (stackDepth <= 1) {
+        brightness = 1.0 - stackDepth * 0.14;
+        scale = 1.0 - stackDepth * 0.012;
+      } else if (stackDepth <= 2) {
+        const d = stackDepth - 1;
+        brightness = 0.86 - d * 0.12;
+        scale = 0.988 - d * 0.012;
+      } else if (stackDepth <= 3) {
+        const d = stackDepth - 2;
+        brightness = 0.74 - d * 0.12;
+        scale = 0.976 - d * 0.010;
+      } else if (stackDepth <= 4) {
+        const d = stackDepth - 3;
+        brightness = 0.62 - d * 0.10;
+        scale = 0.966 - d * 0.008;
+      } else {
+        const d = Math.min(1.0, stackDepth - 4);
+        brightness = 0.52 - d * 0.08;
+        scale = 0.958 - d * 0.006;
       }
 
-      const arrivalDistPerCard = isMobile
-        ? Math.min(400, Math.max(280, Math.round(vh * 0.65)))
-        : isTablet
-        ? Math.min(380, Math.max(260, Math.round(vh * 0.6)))
-        : Math.min(420, Math.max(300, Math.round(vh * 0.52)));
-      const totalArrivalDist = (N - 1) * arrivalDistPerCard;
-      const restDist = isMobile ? 80 : isTablet ? 100 : 120;
+      return { brightness, scale };
+    };
 
-      // Track height = stage height + arrival distance + rest distance
-      // Eliminates the dead zone and allows Experience to follow directly at a natural gap!
-      const requiredTrackHeight = requiredStageHeight + totalArrivalDist + restDist;
-      if (track.style.height !== `${requiredTrackHeight}px`) {
-        track.style.height = `${requiredTrackHeight}px`;
+    const applyScrollTransforms = () => {
+      if (prefersReducedMotion) {
+        cachedCards.forEach((c) => {
+          c.el.style.transform = "";
+          if (c.scrimEl) c.scrimEl.style.opacity = "0";
+          c.el.style.pointerEvents = "auto";
+        });
+        return;
       }
 
-      // 4. Normalized Progress for Each Card
-      const trackRect = track.getBoundingClientRect();
-      const scrollIntoTrack = -trackRect.top;
-
-      const p = new Array(N).fill(0);
-      p[0] = 1.0; // Card 0 (Export Comments) is pre-seated
+      const scrollY = window.scrollY;
+      p[0] = 1.0;
       for (let j = 1; j < N; j++) {
-        const cardStart = (j - 1) * arrivalDistPerCard;
-        const cardEnd = j * arrivalDistPerCard;
-        if (scrollIntoTrack <= cardStart) {
+        const arrivalStartScroll = trackDocTop + laneTops[j] - (targetTops[j] + stepTravels[j]);
+        const arrivalEndScroll = trackDocTop + laneTops[j] - targetTops[j];
+        if (scrollY <= arrivalStartScroll) {
           p[j] = 0.0;
-        } else if (scrollIntoTrack >= cardEnd) {
+        } else if (scrollY >= arrivalEndScroll) {
           p[j] = 1.0;
         } else {
-          p[j] = (scrollIntoTrack - cardStart) / arrivalDistPerCard;
+          p[j] = (scrollY - arrivalStartScroll) / Math.max(1, arrivalEndScroll - arrivalStartScroll);
         }
       }
 
-      // 5. Apply Coordinated Transforms & Depth Attenuation
-      cards.forEach((card, k) => {
-        card.style.top = `${targetTops[k]}px`;
-        const pj = p[k];
-        const entryTravel = vh - targetTops[k] + 40;
-        const currentOffsetY = k === 0 ? 0 : (1.0 - pj) * entryTravel;
-
-        let stackDepth = 0;
-        for (let j = k + 1; j < N; j++) {
-          stackDepth += p[j];
-        }
+      for (let k = 0; k < N; k++) {
+        const c = cachedCards[k];
 
         if (isMobile || isTablet) {
-          const isCovered = k < N - 1 && p[k + 1] >= 0.98;
-          const isUpcoming = k > 0 && pj <= 0.001;
-          card.style.visibility = (isCovered || isUpcoming) ? "hidden" : "visible";
-          card.style.opacity = isCovered ? "0" : "1";
-          card.style.pointerEvents = isCovered ? "none" : "auto";
-          card.style.borderColor = "rgba(255, 255, 255, 0.10)";
-          card.style.filter = "none";
-          if (currentOffsetY !== 0) {
-            card.style.transform = `translate3d(0, ${currentOffsetY.toFixed(1)}px, 0)`;
-          } else {
-            card.style.transform = "none";
+          const overlapP = k < N - 1 ? p[k + 1] : 0;
+          const isCovered = overlapP >= 0.99;
+          const ptr = isCovered ? "none" : "auto";
+          if (ptr !== c.lastPointer) {
+            c.el.style.pointerEvents = ptr;
+            c.lastPointer = ptr;
           }
-
-          const titleEl = card.querySelector<HTMLElement>(".v2-project-bigtitle");
-          const leftEl = card.querySelector<HTMLElement>(".v2-card-left");
-          const mockup = card.querySelector<HTMLElement>(".v2-mockup-wrapper");
-          if (titleEl) titleEl.style.opacity = isCovered ? "0" : "1";
-          if (leftEl) {
-            const subContent = leftEl.querySelectorAll<HTMLElement>(
-              ".v2-project-category-label, .v2-card-section-group, .v2-card-bottom-group"
-            );
-            subContent.forEach((el) => {
-              el.style.opacity = isCovered ? "0" : "1";
-            });
+          const fadeOut =
+            overlapP <= 0.82
+              ? 1
+              : Math.max(0, 1 - (overlapP - 0.82) / 0.17);
+          const nextOpacity = fadeOut.toFixed(3);
+          if (nextOpacity !== c.lastOpacity) {
+            c.el.style.opacity = nextOpacity;
+            c.lastOpacity = nextOpacity;
           }
-          if (mockup) {
-            mockup.style.opacity = isCovered ? "0" : "1";
-            mockup.style.transform = "none";
+          if (c.lastTransform !== "scale3d(1, 1, 1)") {
+            c.el.style.transform = "scale3d(1, 1, 1)";
+            c.lastTransform = "scale3d(1, 1, 1)";
+          }
+          if (c.scrimEl && c.lastScrim !== "0") {
+            c.scrimEl.style.opacity = "0";
+            c.lastScrim = "0";
           }
         } else {
-          // Desktop: Progressive Staggered Overlap with Stepped Depth Attenuation
-          const isUpcoming = k > 0 && pj <= 0.001;
-          card.style.visibility = isUpcoming ? "hidden" : "visible";
-          let opacity = 1.0;
-          let brightness = 1.0;
-          let titleOpacity = 1.0;
-          let scale = 1.0;
-
-          if (stackDepth <= 0) {
-            opacity = 1.0;
-            brightness = 1.0;
-            titleOpacity = 1.0;
-            scale = 1.0;
-          } else if (stackDepth <= 1) {
-            opacity = 1.0 - stackDepth * 0.12;
-            brightness = 1.0 - stackDepth * 0.14;
-            titleOpacity = 1.0 - stackDepth * 0.12;
-            scale = 1.0 - stackDepth * 0.012;
-          } else if (stackDepth <= 2) {
-            const d = stackDepth - 1;
-            opacity = 0.88 - d * 0.12;
-            brightness = 0.86 - d * 0.12;
-            titleOpacity = 0.88 - d * 0.12;
-            scale = 0.988 - d * 0.012;
-          } else if (stackDepth <= 3) {
-            const d = stackDepth - 2;
-            opacity = 0.76 - d * 0.11;
-            brightness = 0.74 - d * 0.12;
-            titleOpacity = 0.76 - d * 0.11;
-            scale = 0.976 - d * 0.010;
-          } else if (stackDepth <= 4) {
-            const d = stackDepth - 3;
-            opacity = 0.65 - d * 0.10;
-            brightness = 0.62 - d * 0.10;
-            titleOpacity = 0.65 - d * 0.10;
-            scale = 0.966 - d * 0.008;
-          } else {
-            const d = Math.min(1.0, stackDepth - 4);
-            opacity = 0.55 - d * 0.07;
-            brightness = 0.52 - d * 0.08;
-            titleOpacity = 0.55 - d * 0.07;
-            scale = 0.958 - d * 0.006;
+          let stackDepth = 0;
+          for (let j = k + 1; j < N; j++) {
+            stackDepth += p[j];
           }
 
-          card.style.opacity = "1";
-          card.style.filter = `brightness(${brightness.toFixed(3)})`;
-          if (currentOffsetY !== 0) {
-            card.style.transform = `translate3d(0, ${currentOffsetY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-          } else {
-            card.style.transform = `scale(${scale.toFixed(4)})`;
-          }
-          card.style.borderColor = `rgba(255, 255, 255, ${(0.12 * Math.max(0.3, opacity)).toFixed(3)})`;
+          const { brightness, scale } = evalDepthStyle(stackDepth);
 
-          const titleEl = card.querySelector<HTMLElement>(".v2-project-bigtitle");
-          const leftEl = card.querySelector<HTMLElement>(".v2-card-left");
-          const mockup = card.querySelector<HTMLElement>(".v2-mockup-wrapper");
-          if (titleEl) titleEl.style.opacity = titleOpacity.toFixed(3);
-          if (leftEl) {
-            const subContent = leftEl.querySelectorAll<HTMLElement>(
-              ".v2-project-category-label, .v2-card-section-group, .v2-card-bottom-group"
-            );
-            subContent.forEach((el) => {
-              el.style.opacity = opacity.toFixed(3);
-            });
-          }
-          if (mockup) {
-            mockup.style.opacity = opacity.toFixed(3);
-            if (stackDepth > 0) {
-              mockup.style.transform = "none";
-            } else {
-              const rect = card.getBoundingClientRect();
-              const cardCenter = rect.top + rect.height / 2;
-              const dist = (cardCenter - vh / 2) / vh;
-              const offset = Math.max(-20, Math.min(20, dist * -24));
-              mockup.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-            }
+          const sStr = scale.toFixed(4);
+          const nextTransform = `scale3d(${sStr}, ${sStr}, 1)`;
+          if (nextTransform !== c.lastTransform) {
+            c.el.style.transform = nextTransform;
+            c.lastTransform = nextTransform;
           }
 
-          card.style.pointerEvents = stackDepth >= 0.85 ? "none" : "auto";
+          const scrimStr = Math.max(0, 1 - brightness).toFixed(3);
+          if (c.scrimEl && scrimStr !== c.lastScrim) {
+            c.scrimEl.style.opacity = scrimStr;
+            c.lastScrim = scrimStr;
+          }
+
+          const ptr = stackDepth >= 0.85 ? "none" : "auto";
+          if (ptr !== c.lastPointer) {
+            c.el.style.pointerEvents = ptr;
+            c.lastPointer = ptr;
+          }
         }
-      });
+      }
     };
 
     const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          updateStacking();
-          ticking = false;
-        });
-        ticking = true;
-      }
+      applyScrollTransforms();
+    };
+
+    const onResize = () => {
+      measureLayout();
+      applyScrollTransforms();
     };
 
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== "undefined") {
       ro = new ResizeObserver(() => {
-        updateStacking();
-      });
-      cards.forEach((c) => {
-      ro?.observe(c);
-      c.querySelectorAll<HTMLImageElement>("img").forEach((img) => {
-        if (!img.complete) {
-          img.addEventListener("load", () => updateStacking(), { once: true });
+        const changed = cardEls.some(
+          (el, i) => Math.abs((el.offsetHeight || 0) - cardHeights[i]) >= 2
+        );
+        if (changed) {
+          measureLayout();
+          applyScrollTransforms();
         }
       });
-    });
+      cardEls.forEach((c) => ro?.observe(c));
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    window.addEventListener("touchmove", onScroll, { passive: true });
-    document.addEventListener("scroll", onScroll, { passive: true });
-    updateStacking();
+    window.addEventListener("resize", onResize, { passive: true });
+    measureLayout();
+    applyScrollTransforms();
 
     return () => {
       ro?.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      window.removeEventListener("touchmove", onScroll);
-      document.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -1385,7 +1893,7 @@ export default function PortfolioPage() {
 
       // Restore original page scroll position
       if (scrollPosRef.current !== undefined) {
-        window.scrollTo(0, scrollPosRef.current);
+        window.scrollTo({ top: scrollPosRef.current, behavior: "instant" });
       }
     }
 
@@ -1553,28 +2061,37 @@ export default function PortfolioPage() {
       <div className="v2-camera-canvas-wrapper" aria-hidden="true">
         <div className="v2-camera-canvas">
           <div className="v2-scene-stage">
-            <video
-              ref={videoRef}
-              className="v2-scene-base-video"
-              src="/videos/hero-background.mp4"
-              autoPlay
-              muted
-              playsInline
-              {...({ "webkit-playsinline": "true" } as Record<string, string>)}
-              poster="/images/hero-cinematic.png"
-              preload="auto"
-              disablePictureInPicture
-              disableRemotePlayback
-              aria-hidden="true"
-            >
-              <source src="/videos/hero-background.mp4" type="video/mp4" />
+            {isHeroVideoMounted && (
+              <video
+                ref={videoRef}
+                className="v2-scene-base-video"
+                src="/videos/hero-background-settled.mp4"
+                autoPlay
+                muted
+                playsInline
+                {...({ "webkit-playsinline": "true" } as Record<string, string>)}
+                poster="/images/hero-cinematic.png"
+                preload="metadata"
+                disablePictureInPicture
+                disableRemotePlayback
+                aria-hidden="true"
+              >
+                <img
+                  src="/images/hero-cinematic.png"
+                  alt=""
+                  className="v2-scene-base-img"
+                  aria-hidden="true"
+                />
+              </video>
+            )}
+            {isHeroSettledImageVisible && (
               <img
-                src="/images/hero-cinematic.png"
+                src="/images/hero-settled.jpg"
                 alt=""
-                className="v2-scene-base-img"
+                className="v2-scene-settled-img"
                 aria-hidden="true"
               />
-            </video>
+            )}
           </div>
         </div>
         <div className="v2-camera-blur-layer" />
@@ -1729,16 +2246,22 @@ export default function PortfolioPage() {
             <div className="v2-card-stage">
               <div className="v2-card-stack">
                 {projects.map((project, idx) => (
-                <article
+                <div
                   key={project.id}
-                  className={`v2-project-card ${project.bgColorClass}`}
-                  id={`project-${project.id}`}
+                  className="v2-card-lane"
+                  style={{ zIndex: idx + 10 }}
+                >
+                <div
+                  className="v2-card-sticky"
                   style={
                     {
-                      zIndex: idx + 10,
                       "--card-index": idx,
                     } as React.CSSProperties
                   }
+                >
+                <article
+                  className={`v2-project-card ${project.bgColorClass}`}
+                  id={`project-${project.id}`}
                 >
                   {/* Left Column: Typography, Narrative & Metrics */}
                   <div className="v2-card-left">
@@ -1759,7 +2282,9 @@ export default function PortfolioPage() {
                       </div>
 
                       <div className="v2-card-section-group">
-                        <div className="v2-card-pill">DESIGN SOLUTION</div>
+                        <div className="v2-card-pill">
+                          {project.solutionLabel ?? "DESIGN SOLUTION"}
+                        </div>
                         <p className="v2-card-narrative-text">
                           {project.solution}
                         </p>
@@ -1770,26 +2295,40 @@ export default function PortfolioPage() {
                         <div className="v2-card-pill v2-metrics-pill">
                           {project.metricsType}
                         </div>
-                        <div className="v2-metrics-row">
+                        <div
+                          className={`v2-metrics-row${
+                            project.id === "sprout"
+                              ? " v2-metrics-row-highlights-only"
+                              : ""
+                          }`}
+                        >
                           {project.metrics.map((m, mIdx) => (
                             <div
                               key={mIdx}
                               className={`v2-metric-block ${
-                                m.isNumerical ? "" : "v2-highlight-block"
+                                m.isTextOnly
+                                  ? "v2-text-highlight-block"
+                                  : m.isNumerical
+                                  ? ""
+                                  : "v2-highlight-block"
                               }`}
                             >
+                              {!m.isTextOnly && (
+                                <div
+                                  className={
+                                    m.isNumerical
+                                      ? "v2-metric-val"
+                                      : "v2-highlight-title"
+                                  }
+                                >
+                                  {m.val}
+                                </div>
+                              )}
                               <div
                                 className={
-                                  m.isNumerical
-                                    ? "v2-metric-val"
-                                    : "v2-highlight-title"
-                                }
-                              >
-                                {m.val}
-                              </div>
-                              <div
-                                className={
-                                  m.isNumerical
+                                  m.isTextOnly
+                                    ? "v2-text-highlight-lbl"
+                                    : m.isNumerical
                                     ? "v2-metric-lbl"
                                     : "v2-highlight-desc"
                                 }
@@ -1831,14 +2370,23 @@ export default function PortfolioPage() {
                   {/* Right Column: Floating High-Res Product Mockup */}
                   <div className="v2-card-right">
                     <div className="v2-mockup-wrapper">
-                      <img
+                      <Image
                         src={project.image}
                         alt={`${project.title} UI screen`}
-                        loading="eager"
+                        width={IMAGE_DIMENSIONS[project.image]?.[0] || 1600}
+                        height={IMAGE_DIMENSIONS[project.image]?.[1] || 1200}
+                        quality={90}
+                        sizes="(max-width: 767px) 90vw, (max-width: 1200px) 46vw, 600px"
+                        loading={idx === 0 ? "eager" : "lazy"}
+                        fetchPriority={idx === 0 ? "high" : "low"}
+                        decoding="async"
                       />
                     </div>
                   </div>
+                  <div className="v2-card-depth-scrim" aria-hidden="true" />
                 </article>
+                </div>
+                </div>
               ))}
               </div>
             </div>
@@ -2268,9 +2816,13 @@ export default function PortfolioPage() {
                     title="Google Antigravity"
                     aria-label="Google Antigravity"
                   >
-                    <img
+                    <Image
                       src="/images/antigravity.png"
                       alt="Google Antigravity"
+                      width={40}
+                      height={40}
+                      quality={90}
+                      sizes="20px"
                       style={{
                         width: "20px",
                         height: "20px",
@@ -2351,14 +2903,28 @@ export default function PortfolioPage() {
                 onTouchEnd={handleTouchEnd}
               >
                 <div className="modal-carousel-track">
-                  <img
-                    src={
+                  {(() => {
+                    const activeSrc =
                       activeProject.carouselImages[activeSlideIndex] ||
-                      activeProject.image
-                    }
-                    alt={`${activeProject.title} preview slide ${activeSlideIndex + 1}`}
-                    className="modal-carousel-img"
-                  />
+                      activeProject.image;
+                    const [w, h] = IMAGE_DIMENSIONS[activeSrc] || [1600, 1200];
+                    return (
+                      <Image
+                        src={activeSrc}
+                        alt={`${activeProject.title} preview slide ${activeSlideIndex + 1}`}
+                        width={w}
+                        height={h}
+                        quality={90}
+                        sizes={
+                          isFullscreenViewer
+                            ? "100vw"
+                            : "(max-width: 768px) 92vw, 820px"
+                        }
+                        className="modal-carousel-img"
+                        priority
+                      />
+                    );
+                  })()}
                 </div>
 
                 {/* Expand Button for Full-Screen Mode (State A) */}
@@ -2558,7 +3124,9 @@ export default function PortfolioPage() {
                 {/* THE OUTCOME */}
                 {activeProject.outcome && activeProject.outcome.length > 0 && (
                   <div className="modal-section">
-                    <div className="modal-section-title">The Outcome</div>
+                    <div className="modal-section-title">
+                      {activeProject.outcomeTitle || "The Outcome"}
+                    </div>
                     <ul className="quickread-list">
                       {activeProject.outcome.map((out, oIdx) => (
                         <li key={oIdx}>{out}</li>
@@ -2582,8 +3150,8 @@ export default function PortfolioPage() {
                       Want to explore the full project?
                     </h3>
                     <p className="quickread-cta-sub">
-                      Read the complete case study to explore the research,
-                      design process and decisions in detail.
+                      {activeProject.ctaSub ||
+                        "Read the complete case study to explore the research, design process and decisions in detail."}
                     </p>
                   </div>
                   <a
@@ -2643,10 +3211,15 @@ export default function PortfolioPage() {
               {/* Left Column: Portrait Photograph */}
               <div className="about-modal-photo-col">
                 <div className="about-modal-photo-wrapper">
-                  <img
-                    src="/images/about%20me.png"
+                  <Image
+                    src="/images/about me.png"
                     alt="Debarghyo Chaudhuri"
+                    width={1378}
+                    height={2110}
+                    quality={90}
+                    sizes="(max-width: 900px) 90vw, 460px"
                     className="about-modal-photo"
+                    priority
                   />
                 </div>
               </div>

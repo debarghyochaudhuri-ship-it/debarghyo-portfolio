@@ -1,6 +1,21 @@
 import './globals.css'
 import './portfolio.css'
 import type { Metadata } from 'next'
+import { Manrope, JetBrains_Mono } from 'next/font/google'
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-manrope',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
+})
 
 export const metadata: Metadata = {
   title: 'Debarghyo Chaudhuri — UX / Product Designer',
@@ -39,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${manrope.variable} ${jetbrainsMono.variable}`}>
       <body>{children}</body>
     </html>
   )
